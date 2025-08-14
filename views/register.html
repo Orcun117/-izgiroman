@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comic Universe - Kahraman Ol</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="pow-effect">BOOM!</div>
+  
+  <div class="container">
+    <div class="auth-container">
+      <div>
+        <h1>🌟 Kahraman Ol 🌟</h1>
+        
+        <div class="speech-bubble" style="margin-bottom: 30px; max-width: 450px;">
+          <p style="text-align: center; font-weight: 700; font-size: 1.2rem; margin: 0;">
+            🚀 Çizgi roman evrenine katıl ve kendi hikayeni yaz! 🎨
+          </p>
+        </div>
+
+        <form action="/register" method="POST">
+          <label for="username">🦸‍♂️ Kahraman Adın:</label>
+          <input type="text" id="username" name="username" placeholder="SuperArtist" required />
+          
+          <label for="email">📧 İletişim Frekansın:</label>
+          <input type="email" id="email" name="email" placeholder="hero@comic.com" required />
+          
+          <label for="password">🔐 Gizli Kodun:</label>
+          <input type="password" id="password" name="password" placeholder="••••••••" required />
+          
+          <button type="submit">🚀 Kahramana Dönüş!</button>
+        </form>
+
+        <div style="text-align: center; margin-top: 30px;">
+          <div class="speech-bubble" style="display: inline-block; ">
+            <p style="margin: 0; font-size: 1.1rem;">
+              Zaten bir kahraman mısın? 
+              <a href="/login" style="font-weight: 700;">⚡ Güçlerine Erişim!</a>
+            </p>
+          </div>
+        </div>
+
+        <nav style="margin-top: 30px; text-align: center;">
+          <a href="/">🏠 Ana Sayfa</a>
+          <a href="/gallery">🎨 Galeri</a>
+          <a href="/login">🔐 Giriş Yap</a>
+        </nav>
+
+        <div style="margin-top: 40px;">
+          <div class="speech-bubble" style="max-width: 500px; margin: 0 auto;">
+            <h3 style="color: #4ecdc4; text-shadow: none; transform: none; text-align: center;">
+              🎭 Kahraman Olmanın Avantajları 🎭
+            </h3>
+            <ul style="text-align: left; list-style: none; padding: 0; margin-top: 15px;">
+              <li style="margin: 10px 0; font-size: 1rem;">✨ <strong>Sınırsız çizim paylaşımı</strong></li>
+              <li style="margin: 10px 0; font-size: 1rem;">🏆 <strong>Topluluk desteği</strong></li>
+              <li style="margin: 10px 0; font-size: 1rem;">🎨 <strong>Kişisel galerin</strong></li>
+              <li style="margin: 10px 0; font-size: 1rem;">🌟 <strong>Özel kahraman rozetleri</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Süper kahraman kayıt animasyonu
+    document.addEventListener('DOMContentLoaded', function() {
+      const elements = document.querySelectorAll('form, .speech-bubble');
+      
+      elements.forEach((el, index) => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(50px) ';
+        
+        setTimeout(() => {
+          el.style.transition = 'all 0.6s ease';
+          el.style.opacity = '1';
+          const rotation = index % 2 === 0 ? '-1deg' : '1deg';
+          el.style.transform = `translateY(0) `;
+        }, index * 200);
+      });
+
+      // Input değişim efektleri
+      const inputs = document.querySelectorAll('input');
+      inputs.forEach(input => {
+        input.addEventListener('input', function() {
+          if (this.value.length > 0) {
+            this.style.background = 'linear-gradient(45deg, #f8f9fa, #e3f2fd)';
+            this.style.borderColor = '#4ecdc4';
+          } else {
+            this.style.background = '#f8f9fa';
+            this.style.borderColor = '#000';
+          }
+        });
+      });
+
+      // Form submit süper efekt
+      const form = document.querySelector('form');
+      form.addEventListener('submit', function(e) {
+        const button = form.querySelector('button');
+        button.innerHTML = '🌟 <span class="loading"></span> Süper güçler yükleniyor...';
+        button.style.background = 'linear-gradient(45deg, #48dbfb, #4ecdc4)';
+        
+        // Parlama efekti
+        form.style.boxShadow = '0 0 30px rgba(255, 107, 107, 0.5), 8px 8px 0px #000';
+      });
+    });
+  </script>
+</body>
+</html>

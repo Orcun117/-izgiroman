@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Çizim Yükle - Çizgi Roman Paylaşım Sitesi</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Çizim Yükle</h1>
+    <p>Yeni çizimini burada paylaşabilirsin.</p>
+
+    <nav>
+      <a href="/">Ana Sayfa</a>
+      <a href="/gallery">Galeriyi Gör</a>
+      <a href="/profile">Profilim</a> <a href="/logout">Çıkış Yap</a>
+    </nav>
+
+    <div class="upload-form-container">
+      <h2>Çizimini Yükle</h2>
+      <form action="/upload" method="POST" enctype="multipart/form-data">
+        <label for="title">Çizim Başlığı:</label>
+        <input type="text" id="title" name="title" required>
+
+        <label for="description">Açıklama (İsteğe Bağlı):</label>
+        <textarea id="description" name="description" rows="5" placeholder="Çizimin hakkında kısa bir açıklama girin..."></textarea>
+
+        <label for="comicImage">Çizim Dosyası:</label>
+        <input type="file" id="comicImage" name="comicImage" accept="image/*" required>
+
+        <button type="submit">Yükle</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

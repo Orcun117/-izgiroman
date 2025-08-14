@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title || "Comic Site" %></title>
+  <link href="/styles/tailwind.css" rel="stylesheet" />
+</head>
+<body class="bg-light text-dark font-sans">
+
+  <!-- Header -->
+  <header class="bg-dark text-light shadow-md">
+    <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+      <h1 class="text-2xl font-bold text-accent">ComicZone</h1>
+      <nav class="space-x-4 hidden md:block">
+        <a href="/" class="hover:text-accent transition">Home</a>
+        <a href="/comics" class="hover:text-accent transition">Comics</a>
+        <a href="/about" class="hover:text-accent transition">About</a>
+        <a href="/contact" class="hover:text-accent transition">Contact</a>
+      </nav>
+      <div class="md:hidden">
+        <button id="menuBtn" class="text-accent focus:outline-none">☰</button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="md:hidden hidden px-4 pb-4">
+      <a href="/" class="block py-2 hover:text-accent">Home</a>
+      <a href="/comics" class="block py-2 hover:text-accent">Comics</a>
+      <a href="/about" class="block py-2 hover:text-accent">About</a>
+      <a href="/contact" class="block py-2 hover:text-accent">Contact</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 py-8">
+    <%- body %>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-muted text-light mt-8">
+    <div class="container mx-auto px-4 py-6 text-center">
+      <p class="text-sm">&copy; <%= new Date().getFullYear() %> ComicZone. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("menuBtn").addEventListener("click", () => {
+      const menu = document.getElementById("mobileMenu");
+      menu.classList.toggle("hidden");
+    });
+  </script>
+</body>
+</html>

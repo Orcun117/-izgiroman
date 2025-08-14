@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profilim - Çizgi Roman Paylaşım Sitesi</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Profilim</h1>
+    <nav>
+      <a href="/">Ana Sayfa</a>
+      <a href="/gallery">Galeriyi Gör</a>
+      <a href="/upload">Çizim Yükle</a>
+      <a href="/logout">Çıkış Yap</a>
+    </nav>
+
+    <div class="profile-container">
+      <div class="profile-info">
+        <h2>Hoş Geldin, <span id="profileUsername"></span>!</h2>
+        <p><strong>E-posta:</strong> <span id="profileEmail"></span></p>
+        <p>Burada paylaştığın çizimleri görebilirsin.</p>
+      </div>
+
+      <div class="profile-comics">
+        <h3>Paylaşılan Çizimlerim</h3>
+        <div class="profile-comic-grid" id="userComics">
+          </div>
+        <p id="noComicsMessage" style="text-align: center; margin-top: 20px; display: none;">Henüz bir çizim paylaşmadınız. <a href="/upload">İlk çiziminizi yükleyin!</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      fetch('/api/user-profile') 
+        .then(response => response.json())
+        .then(data => {
+          if (data.user) {
+            document.getElementById('profileUsername').textContent = data.user.username;
+            document.getElementById('profileEmail').textContent = data.user.email;
+          }
+
+          const userComicsDiv = document.getElementById('userComics');
+          if (data.comics && data.comics.length > 0) {
+            data.comics.forEach(comic => {
+              const comicItem = document.createElement('div');
+              comicItem.className = 'profile-comic-item';
+              comicItem.innerHTML = `
+                <h4>${comic.title}</h4>
+                <img src="/uploads/${comic.image_path}" alt="${comic.title}">
+                <p class="comic-description">${comic.description ? comic.description : 'Açıklama yok.'}</p>
+                <p style="font-size: 0.8em; color: #999;">Yüklendi: ${new Date(comic.uploaded_at).toLocaleString('tr-TR')}</p>
+                `;
+              userComicsDiv.appendChild(comicItem);
+            });
+          } else {
+            document.getElementById('noComicsMessage').style.display = 'block';
+          }
+        })
+        .catch(error => {
+          console.error('Profil verileri çekilirken hata oluştu:', error);
+          alert('Profil bilgileri yüklenirken bir sorun oluştu.');
+
+        });
+    });
+  </script>
+</body>
+</html>

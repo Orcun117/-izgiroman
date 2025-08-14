@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><title>Galeri</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <h1>Çizim Galerisi</h1>
+  <div id="gallery"></div>
+
+  <script>
+    fetch('/gallery')
+      .then(res => res.json())
+      .then(data => {
+        const gallery = document.getElementById('gallery');
+        data.forEach(item => {
+          const img = document.createElement('img');
+          img.src = '/uploads/' + item.image_path;
+          img.style.width = '200px';
+          img.style.margin = '10px';
+          gallery.appendChild(img);
+        });
+      });
+  </script>
+</body>
+</html>
